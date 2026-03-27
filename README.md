@@ -25,5 +25,5 @@ Aura is a stunning, modern, glassmorphism-inspired web music player built with v
 ## Technologies Used 💻
 - **HTML5**: Page structure and semantic layout.
 - **CSS3**: Variables, flexbox handling, transitions, and immersive styling.
-- **Vanilla JavaScript**: Music player state, DOM manipulation, Blob image manipulation, and DOM generation.
-- **jsmediatags CDN**: The JavaScript parsing library responsible for extracting ID3 metadata from audio files directly in the browser!
+- ** JavaScript**: Music player state, DOM manipulation, Blob image manipulation, and DOM generation.
+- ****: The JavaScript parsing library responsible for extracting ID3 metadata from audio files directly in the browser!
