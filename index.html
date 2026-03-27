@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura — Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND — animated gradient blobs
+  ============================================================ -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- ============================================================
+       APP SHELL
+  ============================================================ -->
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="url(#lg)"/><path d="M8 12.5c1.5-1 3.5-1 5 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M6 10c2.5-2 6.5-2 9 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M10 15c.8-.5 1.8-.5 2.5 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+        </div>
+        <span class="logo-text">Aura</span>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Search</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 11H7m12 0a9 9 0 01-9 9m9-9a9 9 0 00-9-9m0 18a9 9 0 01-9-9m9 9V3m0 18c-2.21 0-4-4.03-4-9s1.79-9 4-9m-9 9a9 9 0 019-9"/></svg>
+          <span>Radio</span>
+        </a>
+      </nav>
+
+      <!-- Library heading -->
+      <div class="sidebar-section-title">Your Library</div>
+
+      <label for="local-audio-upload" class="nav-item add-music-btn" style="cursor: pointer; margin: 0 16px 12px; border: 1px dashed var(--border); justify-content: center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add Local Music</span>
+      </label>
+      <input type="file" id="local-audio-upload" accept="audio/*" multiple style="display:none;" />
+
+      <!-- Playlist list — JS will populate this -->
+      <ul class="playlist-list" id="playlist-list">
+        <!-- Songs injected by script.js -->
+      </ul>
+
+      <!-- Sidebar footer: now-playing mini-bar on mobile -->
+      <div class="sidebar-footer">
+        <div class="mini-eq" id="mini-eq">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="mini-title" id="mini-title">Not playing</span>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ──────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- Hamburger for mobile -->
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <h2 class="page-title">Now Playing</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="badge">Pro</div>
+          <div class="avatar">U</div>
+        </div>
+      </header>
+
+      <!-- ── PLAYER CARD ──────────────────────────────────────── -->
+      <section class="player-card">
+
+        <!-- Album art with spinning ring -->
+        <div class="album-wrap">
+          <div class="vinyl-ring" id="vinyl-ring"></div>
+          <img class="album-art" id="album-art" src="" alt="Album Cover" />
+          <div class="album-glow" id="album-glow"></div>
+        </div>
+
+        <!-- Song info -->
+        <div class="song-info">
+          <div class="song-meta">
+            <h1 class="song-title" id="song-title">Select a Song</h1>
+            <p class="song-artist" id="song-artist">—</p>
+            <p class="song-album" id="song-album"></p>
+          </div>
+          <!-- Like button -->
+          <button class="like-btn" id="like-btn" aria-label="Like">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-section">
+          <span class="time" id="current-time">0:00</span>
+          <div class="progress-track" id="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-thumb" id="progress-thumb"></div>
+          </div>
+          <span class="time" id="total-time">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <!-- Shuffle -->
+          <button class="ctrl-btn ctrl-icon" id="shuffle-btn" title="Shuffle (S)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l5.914 5.914M4 4l5 5"/></svg>
+          </button>
+
+          <!-- Previous -->
+          <button class="ctrl-btn ctrl-skip" id="prev-btn" title="Previous (←)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20L9 12l10-8v16zm-11 0V4H6v16h2z"/></svg>
+          </button>
+
+          <!-- Play / Pause -->
+          <button class="ctrl-btn ctrl-play" id="play-btn" title="Play/Pause (Space)">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+
+          <!-- Next -->
+          <button class="ctrl-btn ctrl-skip" id="next-btn" title="Next (→)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zm13 0h2v16h-2z"/></svg>
+          </button>
+
+          <!-- Repeat -->
+          <button class="ctrl-btn ctrl-icon" id="repeat-btn" title="Repeat (R)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <!-- Volume -->
+        <div class="volume-section">
+          <button class="vol-icon" id="mute-btn" aria-label="Mute">
+            <svg id="vol-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+          </button>
+          <div class="vol-track">
+            <div class="vol-fill" id="vol-fill"></div>
+            <input class="vol-slider" id="vol-slider" type="range" min="0" max="100" value="80" aria-label="Volume" />
+          </div>
+        </div>
+
+      </section><!-- /player-card -->
+
+      <!-- ── QUEUE / COMING UP ──────────────────────────────── -->
+      <section class="queue-section">
+        <h3 class="queue-title">Up Next</h3>
+        <div class="queue-list" id="queue-list">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /app-shell -->
+
+  <!-- Hidden audio element -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
